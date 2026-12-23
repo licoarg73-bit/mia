@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b20">
+<title>Un poema para ti 💗</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;overflow-x:hidden;color:#fff;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 40%,#42213f 0%,#1b1029 48%,#080812 100%)}
+.stars,.stars:before,.stars:after{position:fixed;inset:0;pointer-events:none;content:"";z-index:0;background-image:radial-gradient(2px 2px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 28% 72%,#fff,transparent),radial-gradient(2px 2px at 73% 18%,#ffd9ee,transparent),radial-gradient(1px 1px at 88% 62%,#fff,transparent),radial-gradient(1px 1px at 53% 48%,#fff,transparent);background-size:330px 290px;animation:twinkle 5s ease-in-out infinite alternate}.stars:before{opacity:.5;transform:translate(80px,40px);animation-delay:1s}.stars:after{opacity:.35;transform:translate(-50px,90px);animation-delay:2s}@keyframes twinkle{from{opacity:.3}to{opacity:1}}
+main{position:relative;z-index:1;width:min(850px,92%);margin:auto;padding:50px 0 65px;text-align:center}.eyebrow{font:12px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#f6b8d8}h1{font-size:clamp(2.2rem,7vw,4.5rem);line-height:1.08;margin:18px 0 12px;text-shadow:0 0 25px #ff6fae66}.intro{font-size:clamp(1rem,2.8vw,1.2rem);line-height:1.7;color:#ead9e8;max-width:620px;margin:0 auto}.heart-area{height:340px;display:grid;place-items:center;position:relative;margin:12px auto 0;max-width:500px}.orbit{position:absolute;border:1px solid #ffb4d744;border-radius:50%;width:330px;height:190px;transform:rotate(-25deg);animation:orbit 16s linear infinite}.orbit.two{width:410px;height:260px;transform:rotate(55deg);animation-duration:23s;animation-direction:reverse}@keyframes orbit{to{rotate:360deg}}
+.heart-button{position:relative;border:0;background:none;width:180px;height:180px;cursor:pointer;display:grid;place-items:center;filter:drop-shadow(0 0 22px #ff4f9b99);animation:pulse 1.7s ease-in-out infinite;touch-action:manipulation}.heart-shape{position:absolute;width:100px;height:100px;background:linear-gradient(145deg,#ffb0d2,#f02f79 65%,#b91659);transform:rotate(-45deg);border-radius:12px}.heart-shape:before,.heart-shape:after{content:'';position:absolute;width:100px;height:100px;background:inherit;border-radius:50%}.heart-shape:before{top:-50px;left:0}.heart-shape:after{left:50px;top:0}.heart-label{position:relative;z-index:2;font:bold 14px Arial,sans-serif;letter-spacing:1px;text-shadow:0 2px 5px #a00}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.hint{font:12px Arial,sans-serif;letter-spacing:1px;color:#d9c8db;margin-top:-10px}.poem{display:none;max-width:680px;margin:28px auto 0;padding:clamp(22px,5vw,42px);border:1px solid #f6b8d855;border-radius:24px;background:#ffffff10;backdrop-filter:blur(9px);box-shadow:0 15px 45px #0005;animation:appear .8s ease}.poem.show{display:block}@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}.poem h2{color:#ffb9d8;font-size:clamp(1.7rem,5vw,2.2rem);margin:0 0 22px}.poem p{font-size:clamp(1.05rem,2.8vw,1.2rem);line-height:1.95;color:#f8edf5;margin:0 0 17px}.signature{text-align:right;color:#ffb9d8;font-style:italic;margin-top:24px!important}.music-status{margin-top:18px;color:#e6c6dc;font:12px Arial,sans-serif;letter-spacing:.5px}.music-status span{color:#ffadd0}footer{margin-top:42px;color:#bdaabd;font:11px Arial,sans-serif;letter-spacing:2px}.floating{position:fixed;bottom:-30px;z-index:3;pointer-events:none;animation:rise 8s linear forwards;opacity:.8}@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media(max-width:520px){main{padding-top:38px}.heart-area{height:300px}.orbit{width:260px;height:155px}.orbit.two{width:320px;height:210px}.heart-button{transform:scale(.88)}.poem{padding:22px 19px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main>
+  <div class="eyebrow">Para la persona que ilumina mis días</div>
+  <h1>Hay algo que mi corazón<br>quiere decirte…</h1>
+  <p class="intro">A veces las palabras no alcanzan para explicar lo que siento. Por eso, hoy quiero dejarte un pedacito de mi corazón.</p>
+  <section class="heart-area" aria-label="Corazón interactivo">
+    <div class="orbit"></div><div class="orbit two"></div>
+    <button class="heart-button" id="heartButton" aria-label="Toca el corazón para descubrir tu poema" aria-expanded="false">
+      <span class="heart-shape"></span><span class="heart-label">TÓCAME 💗</span>
+    </button>
+  </section>
+  <div class="hint" id="hint">Toca el corazón para descubrir tu sorpresa</div>
+  <section class="poem" id="poem" aria-live="polite">
+    <h2>Donde florece mi amor</h2>
+    <p>Si pudiera guardar un instante,<br>guardaría aquel en que llegaste a mí;<br>porque desde entonces hasta el silencio<br>tiene algo bonito cuando pienso en ti.</p>
+    <p>No sé cómo explicarle al cielo<br>que sus estrellas ya no brillan igual;<br>desde que tus ojos encontraron los míos,<br>mi universo aprendió dónde mirar.</p>
+    <p>Me gustas en los días luminosos,<br>y también cuando cuesta sonreír;<br>porque no se trata solo de momentos perfectos,<br>sino de elegirte y querer compartir.</p>
+    <p>Y si algún día el mundo va deprisa,<br>ven, quédate un ratito junto a mí;<br>que entre millones de caminos posibles,<br>mi lugar favorito sigue siendo junto a ti.</p>
+    <p class="signature">Con todo mi amor, para ti. 💞</p>
+  </section>
+  <div class="music-status" id="musicStatus">♫ La música comenzará cuando toques el corazón.</div>
+  <footer>HECHO CON AMOR, PENSANDO EN TI ✦</footer>
+</main>
+<!-- Guarda el MP3 que tengas autorizado con este nombre, junto a index.html. -->
+<audio id="backgroundMusic" src="hueles-a-vainilla.mp3" preload="auto" loop></audio>
+<script>
+const heartButton=document.getElementById('heartButton');
+const poem=document.getElementById('poem');
+const hint=document.getElementById('hint');
+const music=document.getElementById('backgroundMusic');
+const musicStatus=document.getElementById('musicStatus');
+let opened=false;
+let musicStarted=false;
+heartButton.addEventListener('click',async()=>{
+  opened=!opened;
+  poem.classList.toggle('show',opened);
+  heartButton.setAttribute('aria-expanded',String(opened));
+  heartButton.querySelector('.heart-label').textContent=opened?'TE QUIERO 💗':'TÓCAME 💗';
+  hint.textContent=opened?'Un poema escrito desde el corazón.':'Toca el corazón para descubrir tu sorpresa';
+  if(opened){
+    if(!musicStarted){
+      try{await music.play();musicStarted=true;musicStatus.textContent='♫ Tu canción está sonando';}
+      catch(e){musicStatus.textContent='♫ Agrega hueles-a-vainilla.mp3 junto a este archivo para escuchar la canción.';}
+    }
+    poem.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+});
+function makeHeart(){const h=document.createElement('span');h.className='floating';h.textContent=['💗','💕','✨','💖'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*17)+'px';h.style.animationDuration=(6+Math.random()*5)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),11000)}
+setInterval(makeHeart,950);
+</script>
+</body>
+</html>
